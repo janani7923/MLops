@@ -1,73 +1,48 @@
-# name : CI-CD for Iris ML model
-
-# on:
-#   push:
-#     branches:
-#       -main
-
-# jobs:
-#   build-and-train:
-#      runs-on: ubuntu-latest
-#      steps:
-#      -name: Checkout code
-#      uses: actions/checkout@v4
-
-#        -name: Set up python
-#        uses: actions/setup-python@v5
-#        with:
-#          python-version: "3.13"
-
-#      -name: Install dependencies
-#      run: |
-#        python -m pip install --upgrade pip
-#        pip install -r requirements.txt
-
-#      -name: Train model
-#      run: python example1_train.py
-
-
-
-name: CI-CD for Iris ML Model
+name: CI-CD fro Iris ML Model
  
-on: 
+on:
 
   push:
 
     branches:
 
-      -main
- 
+      - main
  
 jobs:
 
-  build-and-deploy:
+  build-and-train:
 
-   runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
-   steps:
+    steps:
 
-    - name: Checkout code
+      - name: Checkout code
 
-      uses: actions/Checkout@v4
+        uses: actions/checkout@v4
  
-    - name: Set up Python
+      - name: Set up Python
 
-      uses: actions/setup-Python@v5
+        uses: actions/checkout@v5
 
-      with:
+        with:
 
-       python-version: "3.13"
+          python-version: "3.13"
  
-    - name: Install dependencies
+      - name: Install dependencies
 
-      run: |
+        run: |
 
-        python -m pip install --upgrade pip 
+          python -m pip install --upgrade pip
 
-        pip install -r requirements.txt
+          pip install -r requirements.txt
  
-    - name: Train model 
+      - name: Train Model
 
-      run: python example1_train.py 
+        run: python example1_train.py
+ 
+      # - name: Run Flask server (test)
 
+      #   run: |
+
+      #     nohup python app.py &
  
