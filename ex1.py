@@ -47,6 +47,6 @@ with mlflow.start_run():
     mlflow.log_metric("accuracy",acc)
     mlflow.sklearn.log_model(model,"model")
 
-    print(f"run logged to MLflow. Accuracy:{acc:.3f}")
+    # print(f"run logged to MLflow. Accuracy:{acc:.3f}")
 
 
