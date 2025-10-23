@@ -13,7 +13,7 @@ iris=load_iris()
 # print(iris) #loaded dataset
 print(iris.data) # features
 print("*****************")
-print(iris.target) #target labels
+
 
 #Let's split the data into training and testing sets
 X_train, X_test ,y_train,y_test =  train_test_split(
